@@ -6,7 +6,7 @@ impl BoxedUint {
     /// Computes `self + rhs mod p`.
     ///
     /// Assumes `self + rhs` as unbounded integer is `< 2p`.
-    pub fn add_mod(&self, rhs: &BoxedUint, p: &BoxedUint) -> BoxedUint {
+    pub fn add_mod(&self, rhs: &Self, p: &Self) -> Self {
         debug_assert_eq!(self.nlimbs(), p.nlimbs());
         debug_assert_eq!(rhs.nlimbs(), p.nlimbs());
         debug_assert!(self < p);
@@ -21,7 +21,7 @@ impl BoxedUint {
         // If underflow occurred on the final limb, borrow = 0xfff...fff, otherwise
         // borrow = 0x000...000. Thus, we use it as a mask to conditionally add the
         // modulus.
-        let mask = BoxedUint::from_words(vec![borrow.0; p.nlimbs()]);
+        let mask = Self::from_words(vec![borrow.0; p.nlimbs()]);
 
         w.wrapping_add(&p.bitand(&mask))
     }
